@@ -7,3 +7,6 @@ Project images were retrieved from public posts on Braden’s Painting & Home Ma
 - brand-art.jpg: profile update from public business page; retained as reference only, not used as gallery photo.
 
 Project locations were not specified in the observed captions. Confirm rights and project/customer consent before publishing this prototype publicly.
+
+- hero-knoxville.png: AI-generated illustrative marketing scene composed to follow the selected design mockup. Not an actual Braden’s property or project. The homepage labels this image separately from the actual Facebook portfolio.
+- The header uses the top portion of James's supplied Facebook brand artwork through CSS cropping; the source image stays unchanged.

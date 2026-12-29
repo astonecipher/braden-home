@@ -20,3 +20,9 @@ This is not a security-reviewed production application. The admin route is open,
 - Playwright: 4 passed with a locally supplied headless Chromium binary. Covered desktop/mobile navigation, project photos, service search and area pages, lead submission/status persistence, project publishing/unpublishing, estimates, print-preview dialog and job scheduling.
 - Visual check: inspected actual desktop and 390px mobile homepage screenshots and desktop admin dashboard. No obvious clipping or overflow in those views.
 - Browser testing is targeted, not an exhaustive cross-browser or accessibility audit.
+
+## v0.2.0 visual revision
+- Replaced the initial homepage with the selected bold contractor design: dark navigation, original Facebook brand art, orange-accented typography, hero, compact service links, genuine project strip and quote/scheduling actions.
+- Hero scene is illustrative and labeled; it is not included in the portfolio as real work.
+- Retained all prior functionality, local data, route paths and admin integrations. No changes to customer data or persistence schema.
+- Build passed; 12 Vitest tests and 4 Playwright tests passed, including image load and overflow checks at 1440, 1024, 860, 390 and 320 px. Visually inspected the desktop/mobile homepage.

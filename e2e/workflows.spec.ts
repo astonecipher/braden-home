@@ -5,8 +5,34 @@ test("homepage, catalog, areas, real photos and mobile nav", async ({
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
+  await expect(page.locator(".bold-hero")).toHaveCSS(
+    "background-image",
+    /hero-knoxville/,
+  );
+  const heroLoaded = await page.evaluate(async () => {
+    const image = new Image();
+    image.src = "./images/hero-knoxville.png";
+    try {
+      await image.decode();
+      return image.naturalWidth > 0;
+    } catch {
+      return false;
+    }
+  });
+  expect(heroLoaded).toBe(true);
+  for (const width of [1440, 1024, 860, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  }
+  await page.setViewportSize({ width: 1280, height: 720 });
   await expect(
-    page.getByRole("heading", { name: /Quality work/ }),
+    page.getByRole("heading", {
+      name: /Professional.*Painting.*Home Maintenance/,
+    }),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /Deck board and framing repairs/ }),

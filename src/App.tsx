@@ -7,7 +7,6 @@ import {
   Mail,
   MapPin,
   Menu,
-  PaintRoller,
   Phone,
   X,
   CalendarCheck,
@@ -17,7 +16,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { areas, asset, categories, contact, slug } from "./catalog";
-import { Cta, ProjectCard, ServiceCard } from "./components";
+import { Cta, ProjectCard, icons } from "./components";
 import { useStore } from "./store";
 import {
   Services,
@@ -40,20 +39,18 @@ const navigation = [
   ["/projects", "Projects"],
   ["/service-areas", "Service areas"],
   ["/about", "About"],
+  ["/reviews", "Reviews"],
   ["/contact", "Contact"],
 ];
 export function Brand() {
   return (
     <Link to="/" className="brand" aria-label="Braden's home">
-      <div className="brand-mark">
-        <PaintRoller size={26} />
-      </div>
-      <div>
-        <strong>
-          BRADEN’S<span>.</span>
-        </strong>
-        <small>PAINTING & HOME MAINTENANCE</small>
-      </div>
+      <span className="brand-art">
+        <img
+          src={asset("brand-art.jpg")}
+          alt="Braden’s Painting & Home Maintenance"
+        />
+      </span>
     </Link>
   );
 }
@@ -74,6 +71,10 @@ function Header() {
               <Phone size={13} />
               {contact.phone}
             </a>
+            <a className="top-email" href={"mailto:" + contact.email}>
+              <Mail size={13} />
+              {contact.email}
+            </a>
             <a
               href={contact.facebook}
               target="_blank"
@@ -93,12 +94,12 @@ function Header() {
               {t}
             </NavLink>
           ))}
-          <Link to="/estimate" className="button orange nav-mobile">
-            Free estimate <ArrowRight size={16} />
+          <Link to="/schedule" className="button orange nav-mobile">
+            Schedule service <CalendarCheck size={16} />
           </Link>
         </nav>
-        <Link to="/estimate" className="button orange nav-cta">
-          Free estimate <ArrowRight size={17} />
+        <Link to="/schedule" className="button orange nav-cta">
+          <CalendarCheck size={17} /> Schedule service
         </Link>
         <button
           aria-label={open ? "Close menu" : "Open menu"}
@@ -133,7 +134,6 @@ function Footer() {
               {t}
             </Link>
           ))}
-          <Link to="/reviews">Reviews</Link>
         </div>
         <div>
           <h4>Get in touch</h4>
@@ -177,119 +177,119 @@ function HomePage() {
     .slice(0, 3);
   return (
     <>
-      <section className="hero">
-        <div
-          className="hero-photos"
-          aria-label="Photographs of Braden’s project work"
+      <div className="bold-home">
+        <section
+          className="hero bold-hero"
+          style={{
+            backgroundImage: `linear-gradient(90deg,#080808 0%,#080808eb 17%,#080808b8 39%,#08080824 68%,#00000008 100%), url("${asset("hero-knoxville.png")}")`,
+          }}
         >
-          <div
-            className="hero-primary"
-            style={{ backgroundImage: `url("${asset("deck-repair-1.jpg")}")` }}
-          />
-          <div className="hero-secondary">
-            <div
-              style={{ backgroundImage: `url("${asset("parking-1.jpg")}")` }}
-            />
-            <div
-              style={{ backgroundImage: `url("${asset("framing-3.jpg")}")` }}
-            />
+          <div className="wrap hero-content">
+            <div className="eyebrow hero-eyebrow">
+              <span /> KNOXVILLE, TENNESSEE
+            </div>
+            <h1>
+              Professional
+              <br />
+              Painting &amp;
+              <br />
+              <em>Home Maintenance</em>
+            </h1>
+            <p>For Knoxville and surrounding areas</p>
+            <div className="hero-slogan">Quality work. Honest service.</div>
+            <div className="hero-actions">
+              <Link className="button orange button-large" to="/estimate">
+                Request a quote <ArrowRight size={20} />
+              </Link>
+              <Link
+                className="button outline-light button-large"
+                to="/schedule"
+              >
+                <CalendarCheck size={18} /> Schedule service
+              </Link>
+            </div>
           </div>
-        </div>
-        <div className="wrap hero-content">
-          <div className="eyebrow hero-eyebrow">
-            <span /> KNOXVILLE, TENNESSEE
+          <span className="hero-caption">
+            Illustrative scene · actual project photos below
+          </span>
+        </section>
+        <section className="bold-services">
+          <div className="wrap bold-services-row">
+            <div className="strip-title">
+              <h2>
+                Our services
+                <br />
+                <em>include:</em>
+              </h2>
+              <Link to="/services">
+                View all <ArrowRight size={14} />
+              </Link>
+            </div>
+            <div className="bold-service-grid">
+              {categories.map((s) => {
+                const Icon = icons[s.icon as keyof typeof icons];
+                return (
+                  <Link
+                    key={s.id}
+                    className="bold-service"
+                    to={"/services/" + s.id}
+                  >
+                    <Icon size={30} />
+                    <span>{s.name}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-          <h1>
-            Quality work.
-            <br />
-            Honest service.
-            <br />
-            <em>Dependable results.</em>
-          </h1>
-          <p>
-            From a fresh coat of paint to a complete property refresh, we're
-            here to help keep your home or business looking its best.
-          </p>
-          <div className="hero-actions">
-            <Link className="button orange button-large" to="/estimate">
-              Get a free estimate <ArrowRight size={20} />
-            </Link>
-            <Link className="button outline-light button-large" to="/services">
-              Explore services <ChevronRight size={19} />
-            </Link>
+        </section>
+        <section className="bold-projects">
+          <div className="wrap bold-project-row">
+            <div className="strip-title">
+              <h2>
+                Recent
+                <br />
+                <em>projects</em>
+              </h2>
+              <Link to="/projects">
+                See more projects <ArrowRight size={14} />
+              </Link>
+              <p>Actual work shared by James on Facebook.</p>
+            </div>
+            {projects.length ? (
+              <div className="project-grid">
+                {projects.map((p) => (
+                  <ProjectCard key={p.id} project={p} />
+                ))}
+              </div>
+            ) : (
+              <p>New projects coming soon.</p>
+            )}
           </div>
-          <a className="hero-phone" href={contact.phoneHref}>
-            <Phone size={16} /> {contact.phone}
-          </a>
-        </div>
-      </section>
-      <section className="trust-band">
-        <div className="wrap trust-grid">
-          <div>
-            <Home />
-            <span>
-              Residential care<small>Inside and out</small>
-            </span>
-          </div>
-          <div>
-            <Building2 />
-            <span>
-              Commercial services<small>Business & rental properties</small>
-            </span>
-          </div>
-          <div>
-            <CalendarCheck />
-            <span>
-              Project estimates<small>Tell us what you need</small>
-            </span>
-          </div>
-          <div>
-            <ShieldCheck />
-            <span>
-              Clear communication<small>From start to finish</small>
-            </span>
-          </div>
-        </div>
-      </section>
-      <section className="section wrap">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow">WHAT WE DO</div>
-            <h2>One call. A wide range of services.</h2>
-          </div>
-          <Link className="text-link" to="/services">
-            All services <ArrowRight size={17} />
-          </Link>
-        </div>
-        <div className="service-grid">
-          {categories.map((s) => (
-            <ServiceCard key={s.id} service={s} />
-          ))}
-        </div>
-      </section>
-      <section className="section tint">
-        <div className="wrap">
-          <div className="section-heading">
+        </section>
+        <section className="bold-trust">
+          <div className="wrap bold-trust-row">
             <div>
-              <div className="eyebrow">PROJECT GALLERY</div>
-              <h2>Real projects. Real work.</h2>
-              <p>Explore recent work shared by Braden’s on Facebook.</p>
+              <Home />
+              <span>Residential care</span>
             </div>
-            <Link to="/projects" className="text-link">
-              View gallery <ArrowRight size={17} />
+            <div>
+              <Building2 />
+              <span>Commercial services</span>
+            </div>
+            <div>
+              <ShieldCheck />
+              <span>Clear communication</span>
+            </div>
+            <div>
+              <CalendarCheck />
+              <span>Flexible scheduling</span>
+            </div>
+            <Link to="/estimate" className="button orange">
+              Get a free quote <ArrowRight size={16} />
             </Link>
           </div>
-          {projects.length ? (
-            <div className="project-grid">
-              {projects.map((p) => (
-                <ProjectCard key={p.id} project={p} />
-              ))}
-            </div>
-          ) : (
-            <p>New projects coming soon.</p>
-          )}
-        </div>
-      </section>
+        </section>
+      </div>
       <section className="section wrap areas-home">
         <div>
           <div className="eyebrow">LOCAL SERVICE</div>
